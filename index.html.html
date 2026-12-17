@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ff8fb1">
+<title>A little surprise for Muskan 💗</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; overflow-x: hidden;
+    font-family: Georgia, "Times New Roman", serif;
+    color: #7b2948;
+    background: radial-gradient(circle at top, #fff7fa 0, #ffe2ec 48%, #ffc6d9 100%);
+  }
+  .hearts { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+  .heart {
+    position: absolute; bottom: -40px; color: rgba(255, 83, 139, .48);
+    animation: floatUp linear infinite; user-select: none;
+  }
+  @keyframes floatUp {
+    from { transform: translateY(0) rotate(0deg); opacity: 0; }
+    12% { opacity: .8; }
+    to { transform: translateY(-115vh) rotate(25deg); opacity: 0; }
+  }
+  main { position: relative; z-index: 1; width: min(92%, 650px); margin: 0 auto; padding: 38px 0 55px; text-align: center; }
+  .eyebrow { letter-spacing: 3px; text-transform: uppercase; font: 700 11px Arial, sans-serif; color: #c44b76; }
+  h1 { font-size: clamp(2.6rem, 11vw, 4.8rem); line-height: 1; margin: 15px 0 10px; color: #d83f79; }
+  .subtitle { font-size: 1.08rem; line-height: 1.6; margin: 0 auto 24px; max-width: 450px; }
+  .big-heart { font-size: 70px; display: inline-block; animation: pulse 1.35s ease-in-out infinite; filter: drop-shadow(0 8px 12px #ef8aaa66); }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.16); } }
+  .card {
+    background: rgba(255,255,255,.82); border: 1px solid #fff;
+    border-radius: 25px; padding: 25px 22px; margin: 22px 0;
+    box-shadow: 0 14px 40px rgba(176, 61, 105, .13);
+    backdrop-filter: blur(8px);
+  }
+  h2 { margin: 0 0 14px; font-size: 1.55rem; color: #c83e70; }
+  .letter { font-size: 1.08rem; line-height: 1.85; text-align: left; white-space: pre-line; }
+  .sign { text-align: right; margin-top: 18px; font-style: italic; }
+  button {
+    border: 0; border-radius: 999px; padding: 15px 25px; width: 100%;
+    background: linear-gradient(100deg, #ed5d91, #d83f79); color: white;
+    font: 700 16px Arial, sans-serif; box-shadow: 0 8px 20px #d83f7940;
+    cursor: pointer; transition: transform .2s;
+  }
+  button:active { transform: scale(.97); }
+  #surprise { display: none; margin-top: 20px; font-size: 1.25rem; line-height: 1.7; animation: appear .7s ease both; }
+  @keyframes appear { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  footer { font: 12px Arial, sans-serif; color: #a64a6d; margin-top: 28px; }
+  .sparkle { color: #e75a8d; }
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+<main>
+  <div class="eyebrow">A little something for you</div>
+  <div class="big-heart" aria-hidden="true">💗</div>
+  <h1>Muskan</h1>
+  <p class="subtitle">Tumhare liye ek chhota sa surprise…<br>because you deserve a little extra happiness. 🌷</p>
+
+  <section class="card">
+    <h2>💌 A little love letter</h2>
+    <div class="letter">Dear Muskan,
+
+Kabhi-kabhi kuch log bina kisi wajah ke din ko aur khoobsurat bana dete hain. Tumhari smile bhi kuch aisi hi hai.
+
+Bas itna kehna tha ki tum mere liye special ho. Tumhari khushi, tumhari muskurahat aur tumhari chhoti-chhoti baatein bahut मायने रखती हैं.
+
+I hope tumhare har din mein dher saari khushiyan ho. Hamesha muskurati rehna. 💗
+
+<div class="sign">With lots of care,<br>Someone who thinks you're special ✨</div></div>
+  </section>
+
+  <section class="card">
+    <h2>One more thing…</h2>
+    <p style="line-height:1.7">Neeche wale button ko tap karo. Tumhare liye ek aur chhoti si baat chhupi hai. 💕</p>
+    <button id="surpriseBtn" type="button">Open your surprise 💝</button>
+    <div id="surprise" aria-live="polite">
+      You make ordinary moments feel a little more magical. ✨<br>
+      <span class="sparkle">Keep smiling, Muskan! 💗🌸</span>
+    </div>
+  </section>
+  <footer>Made with 💗, just for Muskan</footer>
+</main>
+<script>
+  const heartBox = document.getElementById('hearts');
+  const symbols = ['♥', '♡', '💗', '💕'];
+  for (let i = 0; i < 24; i++) {
+    const heart = document.createElement('span');
+    heart.className = 'heart';
+    heart.textContent = symbols[i % symbols.length];
+    heart.style.left = (Math.random() * 100) + '%';
+    heart.style.fontSize = (14 + Math.random() * 22) + 'px';
+    heart.style.animationDuration = (8 + Math.random() * 10) + 's';
+    heart.style.animationDelay = (-Math.random() * 15) + 's';
+    heartBox.appendChild(heart);
+  }
+  document.getElementById('surpriseBtn').addEventListener('click', () => {
+    document.getElementById('surprise').style.display = 'block';
+    document.getElementById('surpriseBtn').textContent = 'Surprise opened 💗';
+    document.getElementById('surpriseBtn').disabled = true;
+  });
+</script>
+</body>
+</html>
